@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <nav class="bg-blue-600 p-4 text-white shadow-lg">
+        <div class="container mx-auto font-bold text-xl">🔥 Calorie Tracker</div>
+    </nav>
+
+    <main class="container mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-bold mb-4">Add Food</h2>
+            <form hx-post="/add-food" hx-target="#food-list" hx-swap="beforeend" class="space-y-4">
+                <input type="text" name="food_query" placeholder="e.g. 2 slices of pizza" class="w-full p-2 border rounded" required>
+                <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full">
+                    Log Food
+                </button>
+            </form>
+        </section>
+
+        <section class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-bold mb-4">Log Steps</h2>
+            <form hx-post="/add-steps" hx-target="#step-summary" class="space-y-4">
+                <input type="number" name="steps" placeholder="Enter steps" class="w-full p-2 border rounded" required>
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 w-full">
+                    Log Steps
+                </button>
+            </form>
+            <div id="step-summary" class="bg-blue-50 p-4 rounded-lg border border-blue-200 mt-4">
+                {% include 'partials/step_summary.html' with context %}
+            </div>
+        </section>
+    </main>
+
+    <div id="food-list" class="container mx-auto px-6 mt-4">
+        <h3 class="text-lg font-semibold mb-2">Today's Log</h3>
+        {% for food in today_food %}
+            {% include 'partials/food_item.html' %}
+        {% endfor %}
+    </div>
+
+</body>
+</html>

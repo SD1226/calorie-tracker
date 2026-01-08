@@ -1,0 +1,6 @@
+<div class="bg-white p-3 border-b flex justify-between items-center">
+    <span><strong>{{ food.tag }}</strong></span>
+    <span class="text-600 font-bold">Food: {{ food.food_name }}</span>
+    <span class="text-600 font-bold">Quantity: {{ food.quantity | round(1) }} {{ food.units }}(s)</span>
+    <span class="text-orange-600 font-bold">{{ food.calories | round(1) }} kcal</span>
+</div>
