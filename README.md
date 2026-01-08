@@ -1,7 +1,7 @@
 # Calorie Tracker Web Application
 
 ## Overview
-The simple web application that helps users track their calorie intake and expenditure. Users can log the food they consume and the steps they take, and the application calculates the calories consumed and burned.
+A simple web application that helps users track their calorie intake and expenditure. Users can log the food they consume and the steps they take, and the application calculates the calories consumed and burned.
 
 ## Installation
 
